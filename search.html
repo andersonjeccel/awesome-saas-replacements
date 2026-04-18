@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search SaaS Replacements — MeterCall</title>
+<style>
+  :root{--bg:#f4f8f6;--fg:#0f2924;--sub:#5a7069;--orange:#ff6b1a;--pink:#e91ea1;--card:#fff;--border:#c6dbce}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:var(--bg);color:var(--fg);padding:32px 24px}
+  .wrap{max-width:980px;margin:0 auto}
+  h1{font-size:28px;margin:0 0 8px;font-weight:900}
+  p{color:var(--sub);margin:0 0 20px}
+  input{width:100%;padding:16px 18px;font-size:18px;border:1px solid var(--border);border-radius:12px;outline:none;background:#fff}
+  input:focus{border-color:var(--orange)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;text-decoration:none;color:inherit}
+  .card:hover{border-color:var(--orange)}
+  .card b{display:block;font-size:14px}
+  .card span{color:var(--sub);font-size:12px}
+  .count{color:var(--sub);font-size:13px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Search 3,700+ SaaS replacements</h1>
+  <p>Type any SaaS name or keyword. All data loaded from <code>index.json</code>.</p>
+  <input id="q" placeholder="e.g. Notion, Bloomberg, Zendesk, payroll" autofocus>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+fetch('index.json').then(r=>r.json()).then(function(rows){
+  var q=document.getElementById('q'),g=document.getElementById('grid'),c=document.getElementById('count');
+  function render(list){
+    g.innerHTML=list.slice(0,200).map(function(r){
+      return '<a class="card" href="'+r.metercall_url+'"><b>'+r.saas+'</b><span>'+(r.category||'')+' · '+(r.metercall_price_estimate||'')+'</span></a>';
+    }).join('');
+    c.textContent=list.length+' match'+(list.length===1?'':'es')+(list.length>200?' (showing first 200)':'');
+  }
+  render(rows);
+  q.addEventListener('input',function(){
+    var s=q.value.trim().toLowerCase();
+    if(!s){return render(rows);}
+    render(rows.filter(function(r){
+      return (r.saas||'').toLowerCase().indexOf(s)>=0 || (r.slug||'').toLowerCase().indexOf(s)>=0 || (r.category||'').toLowerCase().indexOf(s)>=0;
+    }));
+  });
+});
+</script>
+</body>
+</html>
