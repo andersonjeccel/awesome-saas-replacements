@@ -28,6 +28,7 @@ open https://metercall.ai/built/notion-replacement/
 pip install metercall
 metercall run notion-replacement --prompt "build me a CRM board with 3 columns"
 ```
+- [Mautic](https://www.mautic.org) - Open-source marketing automation platform that helps with lead capture, segmentation, campaigns, and customer journeys.
 
 ## Browse by category
 
